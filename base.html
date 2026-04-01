@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TruthLens AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="main-container">
+    <div class="card">
+
+        {% if session.get("user_id") %}
+        <div class="nav-buttons">
+            <a href="/dashboard"><button type="button">Dashboard</button></a>
+            <a href="/predict_page"><button type="button">Predict</button></a>
+            <a href="/logout"><button type="button" class="logout">Logout</button></a>
+        </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+
+    </div>
+</div>
+
+</body>
+</html>

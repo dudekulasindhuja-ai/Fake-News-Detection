@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TruthLens AI- Fake news Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='landing.css') }}">
+</head>
+
+<body>
+    <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+    
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+        <a href="/about">About</a>
+        <a href="/features">Features</a>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <h1>TruthLens AI-Fake News Detection System</h1>
+
+        <p>
+        Fake news spreads rapidly across social media platforms and online
+        news outlets, influencing public opinion and creating misinformation.
+        Our system uses Machine Learning techniques to analyze news articles
+        and determine whether the information is real or fake.
+        </p>
+
+        <button onclick="window.location.href='/login'">
+            Get Started
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+function toggleSidebar(){
+    const sidebar = document.getElementById("sidebar");
+    sidebar.classList.toggle("hide");
+}
+</script>
+
+</body>

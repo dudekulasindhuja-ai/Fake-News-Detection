@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="login-container">
+
+    <h2 class="page-title">Login</h2>
+    {% if error %}
+    <div class="popup-error" id="errorBox">
+       {{ error }}
+    </div>
+    {% endif %}
+     
+    <script>
+       setTimeout(function() {
+         var error = document.getElementById("errorBox");
+         if (error) {
+          error.style.display = "none";
+        }
+    }, 3000);  // 3000 milliseconds = 3 seconds
+    </script>
+
+    <form method="POST" action="/login">
+
+        <input type="text" name="username" placeholder="Enter username" required>
+
+        <input type="password" name="password" placeholder="Enter password" required>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p>Don't have an account? <a href="/register">Register here</a></p>
+
+</div>
+
+{% endblock %} 

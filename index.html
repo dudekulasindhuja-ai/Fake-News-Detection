@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>TruthLens AI</h1>
+
+<form action="/predict" method="post">
+    <textarea name="news" placeholder="Enter news text here"></textarea>
+    <button type="submit">Predict</button>
+</form>
+
+{% if prediction %}
+<div class="result">
+    <h2 class="{{ 'real' if prediction == 'Real News' else 'fake' }}">
+        Prediction: {{ prediction }}
+    </h2>
+    
+    {% if confidence %}
+    <p>Confidence: {{ confidence }}%</p>
+    {% endif %}
+</div>
+{% endif %}
+
+{% endblock %}

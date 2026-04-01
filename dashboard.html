@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Your Prediction History</h1>
+
+{% for item in history %}
+
+<div class="history-card">
+
+    <h3>News</h3>
+    <p class="news-text">
+        {{ item[0][:200] }}...
+    </p>
+
+    <p>
+        <strong>Prediction:</strong>
+        <span class="{{ 'real' if item[1]=='Real News' else 'fake' }}">
+            {{ item[1] }}
+        </span>
+    </p>
+
+    <p>
+        <strong>Confidence:</strong>
+        {{ "%.2f"|format(item[2]) }}%
+    </p>
+
+</div>
+
+{% endfor %}
+
+{% if not history %}
+<p>No predictions yet.</p>
+{% endif %}
+
+<a href="/predict_page">
+<button>Go to Prediction</button>
+</a>
+
+{% endblock %}

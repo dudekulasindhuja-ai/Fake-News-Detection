@@ -1,0 +1,116 @@
+body{
+    margin:0;
+    font-family: Arial;
+}
+
+.container{
+    display:flex;
+    height:100vh;
+}
+
+/* Sidebar */
+
+.sidebar{
+    width:240px;
+    background:#1e3c72;
+    color:white;
+    padding:30px 20px;
+
+    position:fixed;
+    height:100%;
+    left:0;
+    top:0;
+
+    transition:0.3s;
+}
+
+.sidebar.hide{
+    left:-240px;
+}
+
+
+
+/* Sidebar header (hamburger + title) */
+
+.sidebar-header{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:40px;
+}
+
+.menu-btn{
+    position:fixed;
+    top:20px;
+    left:20px;
+
+    font-size:26px;
+    background:#1e3c72;
+    color:white;
+
+    border:none;
+    padding:10px 15px;
+    border-radius:8px;
+
+    cursor:pointer;
+    z-index:1000;
+}
+
+ 
+
+/* Sidebar links */
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:10px;
+    margin:10px 0;
+    border-radius:5px;
+}
+
+.sidebar a:hover{
+    background:#2a5298;
+}
+
+/* Main content */
+.main-content{
+    flex:1;
+    padding:50px;
+
+    background-image: url("/static/bg.jpg");
+    background-size: cover;
+    background-position: right center;
+     
+
+    background-color: rgba(255,255,255,0.75);
+    background-blend-mode: lighten;
+
+    border-radius:20px;
+    margin-left:260px;
+    transition:all 0.3s ease;
+}
+ 
+.main-content h1{
+    color:#1e3c72;
+}
+
+.sidebar.hide + .main-content{
+    margin-left:40px;
+}
+
+/* Buttons */
+
+button{
+    background:#1e3c72;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2a5298;
+}

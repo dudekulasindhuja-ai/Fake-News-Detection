@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="login-container">
+
+<h1 class="page-title">Register</h1>
+
+<form method="POST" action="/register">
+
+    <input name="username" placeholder="Username">
+
+    <input type="password" name="password" placeholder="Password">
+
+    <button type="submit">Register</button>
+
+</form>
+
+<p>Already have an account? <a href="/login">Login here</a></p>
+
+</div>
+
+{% endblock %}
